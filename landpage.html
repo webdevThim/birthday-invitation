@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liesher's 18th Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: url('img1.png') no-repeat center center/cover;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(0px);
+  transition: backdrop-filter 2s ease;
+  z-index: 0;
+}
+
+body.fade-in::before {
+  backdrop-filter: blur(4px);
+}
+
+body.fade-in {
+  opacity: 1;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.bubble {
+  position: fixed;
+  bottom: -120px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.1));
+  border-radius: 50%;
+  animation: rise 12s linear infinite;
+  z-index: 2;
+  opacity: 0.6;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-120vh) scale(1.3); opacity: 0; }
+}
+
+.invite {
+  text-align: center;
+  z-index: 3;
+  color: #4e3b2d;
+  position: relative;
+  width: 100%;
+  padding: 100px 0;
+}
+
+.divider {
+  width: 250px;
+  margin: 15px auto;
+}
+
+.divider img {
+  width: 100%;
+  opacity: 0.7;
+  filter: drop-shadow(0 2px 2px rgba(255,255,255,0.4));
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4rem;
+  color: #4e3b2d;
+  text-shadow: 2px 2px 6px rgba(255,255,255,0.6);
+}
+
+.cloud-box {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 40px;
+  width: 300px;
+  min-height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 25px auto;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  flex-direction: column;
+}
+
+ul {
+  list-style: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: #4e3b2d;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.btn {
+  margin-top: 40px;
+  width: 140px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  animation: floatBtn 3s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes floatBtn {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+#flash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fdf5e6;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+  transition: opacity 1s ease;
+}
+</style>
+</head>
+<body>
+
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+
+  <div id="flash"></div>
+
+  <div class="invite">
+    <div class="divider"><img src="line.png" alt="divider"></div>
+    <h1>You're Invited</h1>
+    <div class="divider"><img src="line.png" alt="divider"></div>
+
+    <div class="cloud-box">
+      <ul>
+        <li>GRIÑO, HANNAH JOY</li>
+        <li>REMPIS, SHAMIRA ASHLY</li>
+      </ul>
+    </div>
+
+    <div class="cloud-box">
+      <ul>
+        <li>BASE, SYDNEY CHARLISSE</li>
+        <li>QUILILAN, JUSTINE TRIXIANE</li>
+        <li>REVILLA, NICOLE KATE</li>
+        <li>SERDON, RISSA JANE</li>
+        <li>VILLEGAS, MICAH ANGELINE</li>
+      </ul>
+    </div>
+
+    <div class="cloud-box">
+      <ul>
+        <li>PRINCESA, SAMUEL JR</li>
+        <li>RELAO, JAIRA</li>
+        <li>SURUIZ, JOANNE GABRIELLE</li>
+      </ul>
+    </div>
+
+    <div class="cloud-box">
+      <ul>
+        <li>BERMOY, VINCE</li>
+        <li>DEL PUERTO, KURT</li>
+        <li>TAYER, ROME JASTIN</li>
+      </ul>
+    </div>
+
+    <div class="cloud-box">
+      <ul>
+        <li>NACUSPAG,SOFIA ROSE</li>
+        <li>ENDRINA, ELLYSA JEANE</li>
+        <li>DUMDUM, LORENZ</li>
+        <li>CHARLIZE, RAINE</li>
+        <li>AZI LANCE</li>
+      </ul>
+    </div>
+
+    <!-- Button below last list -->
+    <img src="button.gif" alt="Button" class="btn" id="goButton">
+  </div>
+
+<script>
+function createBubbles() {
+  const bubbleCount = 50;
+  const containerWidth = window.innerWidth;
+  const sections = 10;
+  const bubblesPerSection = bubbleCount / sections;
+
+  for (let section = 0; section < sections; section++) {
+    for (let i = 0; i < bubblesPerSection; i++) {
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      const size = Math.random() * 27 + 8;
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      const sectionWidth = containerWidth / sections;
+      const minX = (section * sectionWidth) / containerWidth * 100;
+      const maxX = ((section + 1) * sectionWidth) / containerWidth * 100;
+      bubble.style.left = `${minX + (Math.random() * (maxX - minX))}%`;
+      bubble.style.bottom = `-${Math.random() * 200}px`;
+      const duration = Math.random() * 8 + 10;
+      bubble.style.animation = `rise ${duration}s linear infinite`;
+      bubble.style.animationDelay = `-${Math.random() * 10}s`;
+      document.body.appendChild(bubble);
+    }
+  }
+}
+
+window.addEventListener('pageshow', () => {
+  document.body.classList.add('fade-in');
+  createBubbles();
+});
+
+// Button click behavior
+const button = document.getElementById('goButton');
+const flash = document.getElementById('flash');
+
+button.addEventListener('click', () => {
+  flash.style.opacity = '1';
+  document.body.style.transition = 'opacity 1s ease';
+  document.body.style.opacity = '0';
+
+  setTimeout(() => {
+    flash.style.opacity = '0';
+  }, 200);
+
+  // Go to loading.html first
+  setTimeout(() => {
+    window.location.href = 'loading.html';
+  }, 1200);
+});
+</script>
+
+</body>
+</html>
